@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoConecta — Detalle Municipal</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/modules.css">
+</head>
+<body data-page="mun-detail" data-role="municipalidad">
+
+  <header class="top-bar">
+    <a href="./perfil-3.html" class="brand">🏛️ EcoConecta | Detalle Municipal</a>
+    <div class="accessibility-controls">
+      <button type="button" id="btnFontDown" class="btn-acc">A-</button>
+      <button type="button" id="btnFontUp" class="btn-acc">A+</button>
+      <button type="button" id="btnSunMode" class="btn-acc">☀️ Modo Sol</button>
+      <button type="button" onclick="logoutUser()" class="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalAlert" class="alert-box" role="alert"></div>
+
+    <nav class="nav-tabs">
+      <a href="./perfil-3.html" class="nav-tab-btn">⬅️ Volver atrás (Panel y Gráfica)</a>
+      <a href="./perfil-3-detalle.html" class="nav-tab-btn active">📄 Detalle Completo y Descarga</a>
+    </nav>
+
+    <section class="profile-banner">
+      <div>
+        <h1>Detalle Completo de Reciclaje</h1>
+        <p>Descarga el reporte consolidado o verifica los registros por vivienda y recolector.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button type="button" id="btnClearDataTest" class="btn-secondary">🧪 Probar Estado en 0</button>
+        <button type="button" id="btnExportReport" class="btn-primary">📥 Descargar Detalle Completo</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>📊 Registro Detallado de Material Recolectado</h2>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Reciclador (Generador)</th>
+              <th>Materiales</th>
+              <th>Cantidad</th>
+              <th>Dirección</th>
+              <th>Recolector / Estado</th>
+            </tr>
+          </thead>
+          <tbody id="materialsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="chatbotToggle" class="chatbot-toggle">💬 Ayudante</button>
+  <aside id="chatbotWindow" class="chatbot-window">
+    <div class="chatbot-header">
+      <span>🤖 Ayudante Rápido</span>
+      <button type="button" id="closeChat" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:bold;">✕</button>
+    </div>
+    <div id="chatMessages" class="chatbot-messages"></div>
+    <div id="chatQuickReplies" class="chatbot-quick-replies"></div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatInput" placeholder="Escribe tu consulta...">
+      <button type="button" id="sendChatBtn">Enviar</button>
+    </div>
+  </aside>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/ui-helpers.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

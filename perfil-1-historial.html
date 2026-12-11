@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoConecta — Mi Historial de Reciclaje</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/modules.css">
+</head>
+<body data-page="gen-history" data-role="generador">
+
+  <header class="top-bar">
+    <a href="./perfil-1.html" class="brand">♻️ EcoConecta | Generador</a>
+    <div class="accessibility-controls">
+      <button type="button" id="btnFontDown" class="btn-acc">A-</button>
+      <button type="button" id="btnFontUp" class="btn-acc">A+</button>
+      <button type="button" id="btnSunMode" class="btn-acc">☀️ Modo Sol</button>
+      <button type="button" onclick="logoutUser()" class="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-tabs">
+      <a href="./perfil-1.html" class="nav-tab-btn">⬅️ Volver a Nuevo Pedido</a>
+      <a href="./perfil-1-historial.html" class="nav-tab-btn active">📋 Mi Historial y Puntos</a>
+    </nav>
+
+    <section class="profile-banner">
+      <div>
+        <h1>Historial de <span id="userNameDisplay">Vecino</span></h1>
+        <p>Aquí aparecen todas las veces que solicitaste recojo y los puntos acumulados.</p>
+      </div>
+      <div class="points-badge">
+        🏆 Total Puntos:<br>
+        <span id="userPointsDisplay">0 pts</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>📋 Todas mis Solicitudes Realizadas</h2>
+        <a href="./perfil-1.html" class="btn-primary">+ Hacer Nueva Solicitud</a>
+      </div>
+      <div id="generatorHistoryList"></div>
+    </section>
+  </main>
+
+  <button type="button" id="chatbotToggle" class="chatbot-toggle">💬 Ayudante</button>
+  <aside id="chatbotWindow" class="chatbot-window">
+    <div class="chatbot-header">
+      <span>🤖 Ayudante Rápido</span>
+      <button type="button" id="closeChat" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:bold;">✕</button>
+    </div>
+    <div id="chatMessages" class="chatbot-messages"></div>
+    <div id="chatQuickReplies" class="chatbot-quick-replies"></div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatInput" placeholder="Escribe tu consulta...">
+      <button type="button" id="sendChatBtn">Enviar</button>
+    </div>
+  </aside>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/ui-helpers.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

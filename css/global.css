@@ -1,0 +1,327 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--base-font-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-60-bg);
+  color: var(--color-10-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, filter 0.25s ease;
+}
+
+.top-bar {
+  background-color: var(--color-10-dark);
+  color: var(--color-60-bg);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--color-30-medium);
+  text-decoration: none;
+}
+
+.accessibility-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-acc {
+  background-color: var(--color-30-light);
+  color: var(--color-10-dark);
+  border: 2px solid var(--color-30-medium);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.btn-acc:hover {
+  background-color: var(--color-30-medium);
+}
+
+.btn-acc.active {
+  background-color: #facc15;
+  border-color: #ca8a04;
+  color: #000000;
+}
+
+.btn-logout {
+  background-color: transparent;
+  color: #fca5a5;
+  border: 1px solid #fca5a5;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.btn-logout:hover {
+  background-color: #991b1b;
+  color: #ffffff;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.nav-tab-btn {
+  background-color: var(--color-60-surface);
+  color: var(--color-10-dark);
+  border: 2px solid var(--color-30-medium);
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-tab-btn.active {
+  background-color: var(--color-10-dark);
+  color: var(--color-30-medium);
+  border-color: var(--color-10-dark);
+}
+
+.alert-box {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-left: 6px solid;
+  animation: fadeIn 0.25s ease;
+}
+
+.alert-box.show {
+  display: flex;
+}
+
+.alert-error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+  border-color: var(--color-error-border);
+}
+
+.alert-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: var(--color-10-accent);
+}
+
+.alert-warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border-color: #d97706;
+}
+
+.btn-primary {
+  background-color: var(--color-10-dark);
+  color: var(--color-60-bg);
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-10-accent);
+}
+
+.btn-secondary {
+  background-color: var(--color-30-light);
+  color: var(--color-10-dark);
+  border: 2px solid var(--color-30-medium);
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-30-medium);
+}
+
+/* CHATBOT GENÉRICO FLOTANTE */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: var(--color-10-dark);
+  color: var(--color-30-medium);
+  border: 3px solid var(--color-30-medium);
+  border-radius: 50px;
+  padding: 0.85rem 1.3rem;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chatbot-window {
+  position: fixed;
+  bottom: 5.2rem;
+  right: 1.5rem;
+  width: 340px;
+  max-width: calc(100vw - 2rem);
+  background-color: var(--color-60-bg);
+  border: 2px solid var(--color-10-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.chatbot-window.open {
+  display: flex;
+}
+
+.chatbot-header {
+  background-color: var(--color-10-dark);
+  color: var(--color-60-bg);
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+.chatbot-messages {
+  padding: 1rem;
+  height: 230px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  background-color: var(--color-60-surface);
+}
+
+.chat-msg {
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  max-width: 85%;
+}
+
+.chat-bot {
+  background-color: var(--color-30-light);
+  color: var(--color-10-dark);
+  align-self: flex-start;
+  border: 1px solid var(--color-30-medium);
+}
+
+.chat-user {
+  background-color: var(--color-10-dark);
+  color: var(--color-60-bg);
+  align-self: flex-end;
+}
+
+.chatbot-quick-replies {
+  padding: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  background-color: var(--color-60-bg);
+  border-top: 1px solid var(--color-30-border);
+}
+
+.quick-btn {
+  background-color: var(--color-30-light);
+  border: 1px solid var(--color-10-accent);
+  color: var(--color-10-dark);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.chatbot-input-area {
+  display: flex;
+  border-top: 1px solid var(--color-30-border);
+}
+
+.chatbot-input-area input {
+  flex: 1;
+  border: none;
+  padding: 0.7rem;
+  font-size: 0.9rem;
+  background: var(--color-60-bg);
+  color: var(--color-10-dark);
+}
+
+.chatbot-input-area button {
+  background-color: var(--color-10-dark);
+  color: var(--color-60-bg);
+  border: none;
+  padding: 0 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

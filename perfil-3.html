@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoConecta — Municipalidad</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/modules.css">
+</head>
+<body data-page="mun-dashboard" data-role="municipalidad">
+
+  <header class="top-bar">
+    <a href="./perfil-3.html" class="brand">🏛️ EcoConecta | Municipalidad</a>
+    <div class="accessibility-controls">
+      <button type="button" id="btnFontDown" class="btn-acc">A-</button>
+      <button type="button" id="btnFontUp" class="btn-acc">A+</button>
+      <button type="button" id="btnSunMode" class="btn-acc">☀️ Modo Sol</button>
+      <button type="button" onclick="logoutUser()" class="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-tabs">
+      <a href="./perfil-3.html" class="nav-tab-btn active">📊 Resumen y Gráfica</a>
+      <a href="./perfil-3-detalle.html" class="nav-tab-btn">📄 Ir a Pantalla de Detalle y Descarga →</a>
+    </nav>
+
+    <section class="profile-banner">
+      <div>
+        <h1>Panel de Control Municipal</h1>
+        <p>Seguimiento de recicladores, recolectores y capacidad diaria de recolección.</p>
+      </div>
+      <a href="./perfil-3-detalle.html" class="btn-primary">📄 Ver Detalle Completo y Descargar →</a>
+    </section>
+
+    <section class="grid-3">
+      <div class="stat-card">
+        <div>Total Recicladores</div>
+        <div id="statGenerators" class="number">0</div>
+      </div>
+      <div class="stat-card">
+        <div>Total Recolectores</div>
+        <div id="statCollectors" class="number">0</div>
+      </div>
+      <div class="stat-card">
+        <div>Material Recolectado</div>
+        <div id="statTotalKg" class="number">0 kg</div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="card-header">
+        <h2>📈 Capacidad Diaria de Recojos (Límite: 10 por día)</h2>
+        <div class="chart-legend">
+          <span style="color: #166534;">■ Normal (1-7)</span>
+          <span style="color: #d97706;">■ Casi lleno (8-9)</span>
+          <span style="color: #dc2626;">■ Límite (10)</span>
+        </div>
+      </div>
+      <div class="bar-chart-wrapper">
+        <div class="limit-line">⚠️ LÍMITE MÁXIMO: 10 RECOJOS / DÍA</div>
+        <div id="dailyBarChart" class="bar-chart-grid"></div>
+        <div id="dailyBarLabels" class="bar-labels-row"></div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <h2>🏠 Personas Recicladoras (Generadores)</h2>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Ubicación</th>
+                <th>Puntos</th>
+              </tr>
+            </thead>
+            <tbody id="generatorsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>🚛 Personas Recolectoras</h2>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Zona</th>
+                <th>Recolecciones</th>
+              </tr>
+            </thead>
+            <tbody id="collectorsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <button type="button" id="chatbotToggle" class="chatbot-toggle">💬 Ayudante</button>
+  <aside id="chatbotWindow" class="chatbot-window">
+    <div class="chatbot-header">
+      <span>🤖 Ayudante Rápido</span>
+      <button type="button" id="closeChat" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:bold;">✕</button>
+    </div>
+    <div id="chatMessages" class="chatbot-messages"></div>
+    <div id="chatQuickReplies" class="chatbot-quick-replies"></div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatInput" placeholder="Escribe tu consulta...">
+      <button type="button" id="sendChatBtn">Enviar</button>
+    </div>
+  </aside>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/ui-helpers.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

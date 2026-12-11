@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoConecta — Inicio de Sesión</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/modules.css">
+</head>
+<body data-page="login" data-role="login">
+
+  <header class="top-bar">
+    <a href="./index.html" class="brand">♻️ EcoConecta</a>
+    <div class="accessibility-controls">
+      <button type="button" id="btnFontDown" class="btn-acc">A-</button>
+      <button type="button" id="btnFontUp" class="btn-acc">A+</button>
+      <button type="button" id="btnSunMode" class="btn-acc">☀️ Modo Sol</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalAlert" class="alert-box" role="alert"></div>
+
+    <section class="login-wrapper card">
+      <div class="card-header">
+        <h1>Bienvenido a EcoConecta</h1>
+      </div>
+      <p style="margin-bottom: 1.2rem;">Inicia sesión seleccionando tu segmento para entrar a tu pantalla correspondiente.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginRole">1. ¿Cuál es tu segmento?</label>
+          <select id="loginRole" class="form-control">
+            <option value="">-- Selecciona tu perfil --</option>
+            <option value="generador">🏠 Generador / Reciclador (Entrego residuos)</option>
+            <option value="recolector">🚛 Recolector (Recojo y llevo a acopio)</option>
+            <option value="municipalidad">🏛️ Municipalidad (Seguimiento y control)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="loginName">2. Nombre Completo:</label>
+          <input type="text" id="loginName" class="form-control" placeholder="Escribe tu nombre...">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">Ingresar al Sistema →</button>
+      </form>
+
+      <hr style="margin: 1.5rem 0; border: 1px solid var(--color-30-border);">
+
+      <p style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.6rem;">Acceso Directo por Pantalla:</p>
+      <div style="display:flex; flex-direction:column; gap:0.5rem;">
+        <button type="button" class="btn-secondary" data-quick-role="generador">Entrar como Generador (María González) →</button>
+        <button type="button" class="btn-secondary" data-quick-role="recolector">Entrar como Recolector (Jorge Quispe) →</button>
+        <button type="button" class="btn-secondary" data-quick-role="municipalidad">Entrar como Municipalidad →</button>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="chatbotToggle" class="chatbot-toggle">💬 Ayudante</button>
+  <aside id="chatbotWindow" class="chatbot-window">
+    <div class="chatbot-header">
+      <span>🤖 Ayudante Rápido</span>
+      <button type="button" id="closeChat" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:bold;">✕</button>
+    </div>
+    <div id="chatMessages" class="chatbot-messages"></div>
+    <div id="chatQuickReplies" class="chatbot-quick-replies"></div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatInput" placeholder="Escribe tu consulta...">
+      <button type="button" id="sendChatBtn">Enviar</button>
+    </div>
+  </aside>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/ui-helpers.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

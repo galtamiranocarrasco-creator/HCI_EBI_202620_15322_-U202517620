@@ -1,0 +1,40 @@
+:root {
+  /* Regla de Color 60-30-10 */
+  --color-60-bg: #ffffff;           /* 60% Blanco puro */
+  --color-60-surface: #f4f7f5;      /* 60% Blanco suavizado */
+  --color-30-light: #dcfce7;        /* 30% Verde claro */
+  --color-30-medium: #86efac;       /* 30% Verde claro acento */
+  --color-30-border: #bbf7d0;       /* 30% Borde verde claro */
+  --color-10-dark: #1e293b;         /* 10% Color medio oscuro (Pizarra) */
+  --color-10-accent: #166534;       /* 10% Verde bosque medio oscuro */
+
+  /* Estados semánticos */
+  --color-error-bg: #fee2e2;
+  --color-error-text: #991b1b;
+  --color-error-border: #ef4444;
+  --color-success-bg: #dcfce7;
+  --color-success-text: #14532d;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #92400e;
+
+  /* Control dinámico de tamaño de letra */
+  --base-font-size: 16px;
+  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Bordes y sombras */
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.08);
+  --shadow-md: 0 8px 24px rgba(30, 41, 59, 0.14);
+}
+
+/* MODO LUZ SOLAR (Opaca el brillo y mejora legibilidad bajo el sol) */
+body.sunlight-mode {
+  --color-60-bg: #dcded8;
+  --color-60-surface: #cfd2cb;
+  --color-30-light: #a3d4b5;
+  --color-30-medium: #58b37c;
+  --color-10-dark: #090d16;
+  --color-10-accent: #0b3b1e;
+  filter: contrast(1.2) brightness(0.9);
+}
